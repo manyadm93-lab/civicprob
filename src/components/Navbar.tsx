@@ -50,14 +50,21 @@ export function Navbar({ currentRoute, authUser, onNavigate, onLogout }: NavbarP
           </span>
         </button>
 
-        {/* Zone 2: 5 concise single-line text nav links */}
-        <nav className="hidden lg:flex items-center gap-6" aria-label="Primary Navigation">
+        {/* Zone 2: Concise single-line text nav links */}
+        <nav className="hidden lg:flex items-center gap-7" aria-label="Primary Navigation">
           <button
             type="button"
             onClick={() => handleLink('home')}
             className={navLinkClass(currentRoute === 'home')}
           >
             Home
+          </button>
+          <button
+            type="button"
+            onClick={() => handleLink('home', 'about-us')}
+            className={navLinkClass(false)}
+          >
+            About Us
           </button>
           <button
             type="button"
@@ -72,20 +79,6 @@ export function Navbar({ currentRoute, authUser, onNavigate, onLogout }: NavbarP
             className={navLinkClass(currentRoute === 'track')}
           >
             Track Complaint
-          </button>
-          <button
-            type="button"
-            onClick={() => handleLink('home', 'about-us')}
-            className={navLinkClass(false)}
-          >
-            About Us
-          </button>
-          <button
-            type="button"
-            onClick={() => handleLink('home', 'contact-us')}
-            className={navLinkClass(false)}
-          >
-            Contact
           </button>
         </nav>
 
