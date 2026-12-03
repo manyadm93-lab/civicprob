@@ -1,0 +1,205 @@
+{
+  "entities": {
+    "UserPublic": {
+      "title": "UserPublic",
+      "description": "Citizen profile summary without contact PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "village": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "village", "createdAt", "updatedAt"]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Isolated citizen contact PII (email and mobile number).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 120 },
+        "mobile": { "type": "string", "pattern": "^[0-9]{10,13}$", "maxLength": 15 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "mobile", "updatedAt"]
+    },
+    "Admin": {
+      "title": "Admin",
+      "description": "Authorized Panchayat or District Administrator account.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "email": { "type": "string", "format": "email", "maxLength": 120 },
+        "roleTitle": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "email", "roleTitle", "createdAt"]
+    },
+    "Complaint": {
+      "title": "Complaint",
+      "description": "Civic problem report filed by a citizen or seeded for demonstration.",
+      "type": "object",
+      "properties": {
+        "complaintId": { "type": "string", "pattern": "^RCC-[0-9]{4}-[0-9]{4,6}$", "maxLength": 32 },
+        "citizenId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "citizenName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "village": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Damaged Roads",
+            "Street Light Problems",
+            "Drainage Problems",
+            "Garbage Accumulation",
+            "Water Supply Problems",
+            "Electricity Problems",
+            "Sanitation Issues",
+            "Other Civic Problems"
+          ]
+        },
+        "description": { "type": "string", "minLength": 10, "maxLength": 1500 },
+        "photoUrl": { "type": "string", "maxLength": 500 },
+        "address": { "type": "string", "minLength": 4, "maxLength": 240 },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "priority": { "type": "string", "enum": ["Low", "Medium", "High", "Emergency"] },
+        "status": {
+          "type": "string",
+          "enum": ["Reported", "Under Review", "In Progress", "Resolved"]
+        },
+        "assignedDepartment": {
+          "type": "string",
+          "enum": [
+            "Public Works Department",
+            "Electricity Department",
+            "Rural Development / Panchayat Department",
+            "Sanitation Department",
+            "Water Supply Department",
+            "General Administration"
+          ]
+        },
+        "authorityRemarks": { "type": "string", "maxLength": 1000 },
+        "resolutionDetails": { "type": "string", "maxLength": 1200 },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "statusHistory": { "type": "array" }
+      },
+      "required": [
+        "complaintId",
+        "citizenId",
+        "citizenName",
+        "village",
+        "category",
+        "description",
+        "address",
+        "priority",
+        "status",
+        "assignedDepartment",
+        "authorityRemarks",
+        "resolutionDetails",
+        "isDemo",
+        "createdAt",
+        "updatedAt",
+        "statusHistory"
+      ]
+    },
+    "ComplaintPrivateContact": {
+      "title": "ComplaintPrivateContact",
+      "description": "Isolated citizen mobile number linked to a complaint.",
+      "type": "object",
+      "properties": {
+        "citizenId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "mobile": { "type": "string", "pattern": "^[0-9]{10,13}$", "maxLength": 15 }
+      },
+      "required": ["citizenId", "mobile"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Status update notification delivered to a citizen.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "complaintId": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "message": { "type": "string", "minLength": 2, "maxLength": 500 },
+        "status": {
+          "type": "string",
+          "enum": ["Reported", "Under Review", "In Progress", "Resolved"]
+        },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "complaintId", "title", "message", "status", "read", "createdAt"]
+    },
+    "Feedback": {
+      "title": "Feedback",
+      "description": "Citizen star rating and comment for a resolved complaint.",
+      "type": "object",
+      "properties": {
+        "complaintId": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "citizenId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "citizenName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "village": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "minLength": 3, "maxLength": 800 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["complaintId", "citizenId", "citizenName", "village", "rating", "comment", "createdAt"]
+    },
+    "StatsOverview": {
+      "title": "StatsOverview",
+      "description": "Public aggregate civic complaint counts for the landing page.",
+      "type": "object",
+      "properties": {
+        "total": { "type": "number" },
+        "pending": { "type": "number" },
+        "underReview": { "type": "number" },
+        "inProgress": { "type": "number" },
+        "resolved": { "type": "number" },
+        "demoCount": { "type": "number" },
+        "liveCount": { "type": "number" },
+        "sampleIds": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["total", "pending", "underReview", "inProgress", "resolved", "demoCount", "liveCount", "sampleIds", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublic" },
+      "description": "Citizen profile metadata."
+    },
+    "/users/{userId}/private/contact": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Isolated citizen email and mobile number PII."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/Admin" },
+      "description": "Authorized Panchayat administrators."
+    },
+    "/complaints/{complaintId}": {
+      "schema": { "$ref": "#/entities/Complaint" },
+      "description": "Civic problem reports keyed by unique Complaint ID."
+    },
+    "/complaints/{complaintId}/private/contact": {
+      "schema": { "$ref": "#/entities/ComplaintPrivateContact" },
+      "description": "Isolated citizen mobile number for a complaint."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "Citizen status-change notifications."
+    },
+    "/feedback/{feedbackId}": {
+      "schema": { "$ref": "#/entities/Feedback" },
+      "description": "Citizen resolution ratings and comments keyed by Complaint ID."
+    },
+    "/stats/{statsId}": {
+      "schema": { "$ref": "#/entities/StatsOverview" },
+      "description": "Public aggregate counts document."
+    }
+  }
+}

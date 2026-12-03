@@ -1,0 +1,6 @@
+{
+  "name": "Rural Civic Connect",
+  "description": "Community Civic Problem Reporting System in Rural Areas — connecting rural residents with local authorities to report, track, and resolve civic issues.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
